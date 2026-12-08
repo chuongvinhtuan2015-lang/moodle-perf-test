@@ -1,0 +1,51 @@
+# ==========================================
+# 1. Kết quả kiểm thử thô & File xuất báo cáo
+# ==========================================
+results/*.json
+results/*.xlsx
+results/*.md
+!results/parse_results.py
+
+# ==========================================
+# 2. Bản sao lưu Database dung lượng lớn (tùy chọn)
+# ==========================================
+# Bỏ dấu # ở 2 dòng dưới nếu bạn không muốn đẩy file .sql nặng lên GitHub
+# backups/*.sql
+# *.dump
+
+# ==========================================
+# 3. Python Cache & Môi trường ảo
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# ==========================================
+# 4. Biến môi trường & Thông tin nhạy cảm
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+
+# ==========================================
+# 5. Dữ liệu Docker Volume cục bộ (nếu có)
+# ==========================================
+pgdata/
+pgdata_replica/
+moodledata/
+redisdata/
+
+# ==========================================
+# 6. File hệ điều hành & IDE (Windows / VS Code)
+# ==========================================
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

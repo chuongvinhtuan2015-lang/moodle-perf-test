@@ -1,0 +1,86 @@
+services:
+  postgres-primary:
+    image: postgres:17
+    container_name: moodle_pg_primary
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodleuser
+      POSTGRES_PASSWORD: moodlepassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+
+  moodle-web:
+    image: docker.io/oksigenia/moodle:5.3
+    container_name: moodle_web
+    restart: unless-stopped
+    ports:
+      - "8088:8080"
+    environment:
+      MOODLE_URL: http://localhost:8088
+      MOODLE_DATABASE_TYPE: pgsql
+      MOODLE_DATABASE_HOST: postgres-primary
+      MOODLE_DATABASE_PORT_NUMBER: 5432
+      MOODLE_DATABASE_NAME: moodle
+      MOODLE_DATABASE_USER: moodleuser
+      MOODLE_DATABASE_PASSWORD: moodlepassword
+      MOODLE_USERNAME: admin
+      MOODLE_PASSWORD: AdminPassword123!
+      MOODLE_EMAIL: admin@example.com
+      MOODLE_SITE_NAME: "He thong thi truc tuyen"
+    depends_on:
+      - postgres-primary
+    volumes:
+      - moodle_data:/bitnami/moodle
+      - moodledata_data:/bitnami/moodledata
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+  moodle-redis:
+    image: redis:7-alpine
+    container_name: moodle_redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru --save "" --appendonly no
+  moodle-pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: moodle_pgbouncer
+    restart: unless-stopped
+    volumes:
+      - ./configs/pgbouncer/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+      - ./configs/pgbouncer/userlist.txt:/etc/pgbouncer/userlist.txt:ro
+    depends_on:
+      - postgres-primary
+  postgres-replica:
+    image: postgres:17
+    container_name: moodle_pg_replica
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: moodleuser
+      POSTGRES_PASSWORD: moodlepassword
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command: |
+      bash -c "
+      if [ ! -s /var/lib/postgresql/data/pgdata/PG_VERSION ]; then
+        until pg_basebackup -h postgres-primary -p 5432 -U moodleuser -D /var/lib/postgresql/data/pgdata -Fp -Xs -P -R; do
+          echo 'Waiting for primary...'
+          sleep 2
+        done
+      fi
+      chmod 0700 /var/lib/postgresql/data/pgdata
+      exec docker-entrypoint.sh postgres -c max_connections=250 -c hot_standby=on
+      "
+    depends_on:
+      - postgres-primary
+volumes:
+  pg_data:
+  moodle_data:
+  moodledata_data:

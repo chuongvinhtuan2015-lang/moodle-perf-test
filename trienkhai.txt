@@ -1,0 +1,20 @@
+tại dữ liệu sạch
+đo trước
+tối ưu rồi đo
+lần 1 
++chỉnh PHP OPcache 
+@"
+opcache.enable=1
+opcache.memory_consumption=256
+opcache.max_accelerated_files=20000
+opcache.validate_timestamps=0
+"@
++Tăng Logstore Write buffer size lên 500
+lần 2 Tích hợp Redis cho Session & MUC Cache
+lần 3 Cấu hình PgBouncer & Tối ưu PostgreSQL
+
+
+Apache MPM / PHP-FPM & OPcache & Moodle Logstore Tuning (Mốc 1)   
+Redis cho Session & MUC Cache (Mốc 2)   
+Connection Pooling (PgBouncer) & Tinh chỉnh bộ nhớ đệm DB (Mốc 3)   
+Bản sao đọc (Read Replica) & Cơ chế Read/Write Splitting (Mốc 4) 
