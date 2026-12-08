@@ -2,7 +2,6 @@
 # 1. Kết quả kiểm thử thô & File xuất báo cáo
 # ==========================================
 results/*.json
-results/*.xlsx
 results/*.md
 !results/parse_results.py
 
