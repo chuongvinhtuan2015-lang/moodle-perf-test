@@ -1,0 +1,56 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": {},
+    "checks": {
+      "1. Dang nhap thanh cong": {
+        "name": "1. Dang nhap thanh cong",
+        "path": "::1. Dang nhap thanh cong",
+        "id": "a1",
+        "passes": 300,
+        "fails": 0
+      },
+      "4. Nop bai hoan tat": {
+        "name": "4. Nop bai hoan tat",
+        "path": "::4. Nop bai hoan tat",
+        "id": "a4",
+        "passes": 280,
+        "fails": 0
+      }
+    }
+  },
+  "metrics": {
+    "http_req_duration": {
+      "avg": 1200.5,
+      "min": 10.2,
+      "med": 800.25,
+      "max": 9000,
+      "p(90)": 2500,
+      "p(95)": 2960.84
+    },
+    "http_req_duration{expected_response:true}": {
+      "avg": 1100,
+      "min": 10.2,
+      "med": 780,
+      "max": 8800,
+      "p(90)": 2400,
+      "p(95)": 2900.12
+    },
+    "http_reqs": {
+      "count": 10000,
+      "rate": 80.123
+    },
+    "http_req_failed": {
+      "passes": 250,
+      "fails": 9750,
+      "value": 0.025
+    },
+    "checks": {
+      "passes": 580,
+      "fails": 0,
+      "value": 1
+    }
+  }
+}

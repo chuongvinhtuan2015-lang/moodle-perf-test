@@ -6,11 +6,12 @@ results/*.md
 !results/parse_results.py
 
 # ==========================================
-# 2. Bản sao lưu Database dung lượng lớn (tùy chọn)
+# 2. Bản sao lưu Database dung lượng lớn
 # ==========================================
-# Bỏ dấu # ở 2 dòng dưới nếu bạn không muốn đẩy file .sql nặng lên GitHub
-# backups/*.sql
-# *.dump
+# Hai tệp .sql nằm ở GitHub Releases (tag data-v1); tải bằng scripts/fetch_backups.ps1
+backups/*.sql
+backups/*.part
+*.dump
 
 # ==========================================
 # 3. Python Cache & Môi trường ảo
@@ -43,6 +44,7 @@ redisdata/
 # ==========================================
 Thumbs.db
 Desktop.ini
+~$*
 .DS_Store
 .vscode/
 .idea/
