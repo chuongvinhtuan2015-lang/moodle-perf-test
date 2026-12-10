@@ -1,0 +1,25 @@
+﻿=========================================================
+  THONG SO CAU HINH HE THONG THUC NGHIEM (MOODLE BENCHMARK)
+  Thoi gian thu thap: 09/12/2026 10:31:35
+=========================================================
+
+[1] PHAN CUNG & HE DIEU HANH MAY CHU (HOST)
+ - He dieu hanh:   Microsoft Windows 10 Pro (Build 19045)
+ - Bo vi xu ly:    12th Gen Intel(R) Core(TM) i5-12400F (6 Cores / 12 Threads)
+ - RAM vat ly:     31.84 GB
+ - O cung luu tru: ADATA LEGEND 850 LITE (~932 GB)
+
+[2] NEN TANG AO HOA DOCKER / WSL2
+ - Docker Engine:  v28.3.0
+ - Tai nguyen cap: 12 vCPUs / 15.54 GB RAM
+
+[3] PHIEN BAN CONG CU & DICH VU TRONG CUM
+ - k6 Load Test:   k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+ - Moodle LMS:     
+ - PHP Runtime:    
+ - PostgreSQL:     
+ - PgBouncer:      
+ - Redis Cache:    
+
+[4] TRANG THAI CAC CONTAINER DOCKER
+NAMES     IMAGE     STATUS    PORTS
