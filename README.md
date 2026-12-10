@@ -132,3 +132,13 @@ CI không chạy đo tải thật vì cần Docker, Moodle đã cài và nhiều
 - Mật khẩu trong `docker-compose.yml` và `configs/` chỉ dùng cho môi trường thử nghiệm cục bộ.
 - Hai tệp `.sql` được xuất bằng PowerShell nên có mã hóa UTF-16 LE; `run_test.ps1` đọc bằng
   `Get-Content` nên vẫn nạp đúng. Không mở rồi lưu lại bằng trình soạn thảo khác.
+
+## Thành viên và phần việc
+
+| Thành viên | Phần việc |
+|---|---|
+| Dương Đức Hoàng (nhóm trưởng) | Cấu hình PgBouncer (Mốc 3-4), checklist vận hành, báo cáo tổng kết |
+| Hoàng Ngọc Nhật Tân | Kịch bản k6, đo Mốc 0, read replica (Mốc 4), README, test và CI |
+| Chưởng Vĩnh Tuấn | Môi trường Docker Compose, CSDL sạch, chạy lặp và tổng hợp số liệu |
+
+Khai báo dùng AI: xem [AI_USE.md](AI_USE.md) và [AI_USE_Tuan.md](AI_USE_Tuan.md).
