@@ -8,7 +8,7 @@ results/*.md
 # ==========================================
 # 2. Bản sao lưu Database dung lượng lớn
 # ==========================================
-# Hai tệp .sql nằm ở GitHub Releases (tag data-v1); tải bằng scripts/fetch_backups.ps1
+# Hai tệp .sql nằm ở GitHub Releases (tag v1.0-db-backups); tải bằng scripts/fetch_backups.ps1
 backups/*.sql
 backups/*.part
 *.dump

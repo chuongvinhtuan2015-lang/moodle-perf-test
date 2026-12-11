@@ -11,7 +11,7 @@
 #>
 param(
     [string]$Repo = "",
-    [string]$Tag = "data-v1",
+    [string]$Tag = "v1.0-db-backups",
     [switch]$Force
 )
 

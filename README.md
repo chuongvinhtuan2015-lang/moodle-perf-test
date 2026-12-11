@@ -55,7 +55,7 @@ Nếu log lặp lại `Waiting for primary...` thì replica chưa sao chép đư
 
 ## 2. Tải CSDL mẫu
 
-Hai bản sao CSDL sạch không nằm trong repo mà ở GitHub Releases (tag `data-v1`):
+Hai bản sao CSDL sạch không nằm trong repo mà ở GitHub Releases (tag `v1.0-db-backups`):
 
 | Tệp | Dùng cho | SHA256 |
 |-----|----------|--------|
